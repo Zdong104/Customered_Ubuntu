@@ -1,0 +1,35 @@
+#!/bin/bash
+# NOT the real Hyprland hyprctl. This is a GNOME shim.
+#
+# Why it exists: Vocalinux (text_injection/focused_window.py) decides between
+# Ctrl+Shift+V (terminal) and Ctrl+V by probing the focused window. On Wayland
+# it only knows `hyprctl activewindow -j` / niri / sway, then falls back to
+# xdotool (XWayland only), so native Wayland terminals like Ptyxis were never
+# detected and pasting into them failed. This shim answers only
+# `hyprctl activewindow -j` on GNOME, by asking the focus-info@zihan.local
+# GNOME Shell extension over D-Bus (io.github.zdong104.FocusInfo.Get), and prints its
+# JSON ({"class","app_id","pid"}). Anything else, or on real Hyprland, or when
+# the service is absent/no native Wayland window is focused: exit 1.
+#
+# preload installs it in /usr/local/lib/preload/shims, which only the Vocalinux
+# wrappers (/usr/local/bin/vocalinux, vocalinux-gui) put first on their PATH;
+# nothing else on the system sees a "hyprctl".
+[ "$#" -eq 2 ] && [ "$1" = activewindow ] && [ "$2" = -j ] || exit 1
+[[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]] || exit 1
+[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || exit 1
+
+name=io.github.zdong104.FocusInfo
+out=$(timeout 2 gdbus call --session --timeout 1 --dest "$name" \
+    --object-path "/${name//.//}" --method "$name.Get" 2>/dev/null) || exit 1
+json=$(printf '%s' "$out" | python3 -I -c '
+import ast, sys
+try:
+    v = ast.literal_eval(sys.stdin.read().strip())
+    s = v[0] if isinstance(v, tuple) and v and isinstance(v[0], str) else ""
+except Exception:
+    s = ""
+sys.stdout.write(s)
+' 2>/dev/null)
+[ -n "$json" ] || exit 1
+printf '%s\n' "$json"
+exit 0

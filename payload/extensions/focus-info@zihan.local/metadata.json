@@ -1,0 +1,8 @@
+{
+  "uuid": "focus-info@zihan.local",
+  "name": "Focus Info",
+  "description": "Tells local tools which native Wayland window has focus. Exports io.github.zdong104.FocusInfo.Get() on the session bus, returning JSON {class, app_id, pid} for the focused Wayland window (empty string otherwise). Used by preload's hyprctl shim for Vocalinux so Vocalinux pastes with Ctrl+Shift+V in native Wayland terminals such as Ptyxis.",
+  "shell-version": ["50"],
+  "session-modes": ["user"],
+  "version": 1
+}

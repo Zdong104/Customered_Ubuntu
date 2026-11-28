@@ -3,6 +3,9 @@
 # per user on first use into ${XDG_DATA_HOME:-~/.local/share}/vocalinux/models.
 VENV=/opt/vocalinux/venv
 export PYTHONNOUSERSITE=1
+# Shims first (hyprctl: lets Vocalinux see that a native Wayland terminal such
+# as Ptyxis has the focus, so it pastes with Ctrl+Shift+V there).
+export PATH="/usr/local/lib/preload/shims:$PATH"
 export GI_TYPELIB_PATH=/usr/lib/x86_64-linux-gnu/girepository-1.0
 LIBS=""
 for d in "$VENV"/lib/python3*/site-packages "$VENV"/lib/python3*/site-packages/pywhispercpp.libs "$VENV"/lib/python3*/site-packages/pywhispercpp/lib; do
