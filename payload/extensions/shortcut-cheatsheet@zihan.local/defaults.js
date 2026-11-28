@@ -46,6 +46,8 @@ export const DEFAULTS = {
                 {keys: 'Backspace+Esc+Enter', desc: 'Emergency: stop keyd if the keyboard misbehaves'},
                 {keys: 'Right-click app icon', desc: 'Uninstall (app grid and dock; Ubuntu’s own apps have no such item)'},
                 {keys: 'Switch to the app', desc: 'Clears its notifications and dock badge'},
+                {keys: 'Right-click app icon then Quit', desc: 'Really ends the app (for WeChat and Claude, X only hides the window)'},
+                {keys: 'Click an event in the clock menu', desc: 'Opens it in Calendar (double-click a day: open that day)'},
             ],
         },
         {
@@ -78,6 +80,17 @@ export const DEFAULTS = {
                 {keys: 'Super+S', desc: 'Quick settings'},
                 {keys: 'Super+P', desc: 'Switch display layout (after docking)'},
                 {keys: 'Super+L', desc: 'Lock screen'},
+            ],
+        },
+        {
+            title: 'Calendar app',
+            items: [
+                {keys: 'Pinch / Ctrl+Scroll', desc: 'Zoom the Day / Week time axis (anchored under the pointer)'},
+                {keys: 'Ctrl+= / Ctrl+-', desc: 'Zoom the time axis in / out'},
+                {keys: 'Ctrl+0', desc: 'Reset the time-axis zoom'},
+                {keys: 'D / W / M / A', desc: 'Day / Week / Month / Schedule view'},
+                {keys: 'T', desc: 'Jump to today'},
+                {keys: 'Ctrl+N', desc: 'New event'},
             ],
         },
     ],
