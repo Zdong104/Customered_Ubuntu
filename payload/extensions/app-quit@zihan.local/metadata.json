@@ -1,0 +1,8 @@
+{
+  "uuid": "app-quit@zihan.local",
+  "name": "App Quit",
+  "description": "\"Quit\" in an app icon's right-click menu (app grid, dash, Ubuntu Dock) really ends the app instead of leaving it hidden in the tray. After the normal close, once the app has no windows left, its own processes get SIGTERM and then SIGKILL. If a window is still open after 10 s (e.g. a \"save changes?\" dialog) nothing is killed. Browser web apps, terminals and GApplication apps are only closed normally.",
+  "shell-version": ["50"],
+  "session-modes": ["user", "unlock-dialog"],
+  "version": 1
+}
