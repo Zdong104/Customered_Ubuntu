@@ -17,6 +17,11 @@ libvulkan-dev libx11-dev libxkbfile-dev libssl-dev libsqlite3-dev libpcap-dev
 libev-dev libnl-3-dev libnl-genl-3-dev libnl-route-3-dev gir1.2-appindicator3-0.1
 libxcb-damage0
 
+# Calendar app (reminders-plus): GTK 4 / libadwaita and evolution-data-server
+# bindings for python3-gi (the EDS ones pull in
+# gir1.2-camel-1.2 and gir1.2-ical-3.0)
+gir1.2-ecal-2.0 gir1.2-edataserver-1.2 gir1.2-adw-1 gir1.2-gtk-4.0 python3-gi-cairo
+
 # native GIOModule of the recent-clipboard-paths extension (built at install)
 libglib2.0-dev
 

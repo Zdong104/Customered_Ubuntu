@@ -1,0 +1,7 @@
+#!/bin/sh
+# Calendar (reminders-plus): libadwaita calendar on evolution-data-server that
+# also shows event reminders, in place of evolution-alarm-notify.
+# The cairo renderer keeps the resident footprint ~60 MB lower than GL/Vulkan for this small window.
+# Override with REMINDERS_PLUS_RENDERER=gl (or vulkan) if text looks soft under fractional scaling.
+export GSK_RENDERER="${REMINDERS_PLUS_RENDERER:-cairo}"
+exec /usr/bin/python3 /usr/local/share/reminders-plus/reminders.py "$@"

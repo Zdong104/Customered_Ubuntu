@@ -1,0 +1,6 @@
+{
+  "uuid": "calendar-click@zihan.local",
+  "name": "Calendar click-through",
+  "description": "The top-bar clock menu becomes a launcher into the Calendar app: click an event to open and edit it, click the events card to open the selected day, double-click a day in the month grid to open that day.",
+  "shell-version": ["50"]
+}

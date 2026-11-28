@@ -1,0 +1,129 @@
+/* Calendar (reminders-plus) */
+
+/* ---------- left rail ---------- */
+.rail-box { margin: 0 12px 18px; }
+.app-title { font-weight: 800; font-size: 1.12em; margin-left: 6px; }
+.create-button {
+  padding: 12px 22px 12px 16px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1.02em;
+  background-color: var(--card-bg-color);
+  box-shadow: 0 1px 3px 1px alpha(black, 0.12), 0 1px 2px alpha(black, 0.10);
+}
+.create-button:hover { background-color: color-mix(in srgb, var(--accent-bg-color) 10%, var(--card-bg-color)); }
+.create-button:active { background-color: color-mix(in srgb, var(--accent-bg-color) 18%, var(--card-bg-color)); }
+.create-plus { color: var(--accent-color); -gtk-icon-size: 20px; }
+
+calendar.mini-month {
+  background: none;
+  border: none;
+  font-size: 0.88em;
+  padding: 0;
+}
+calendar.mini-month > grid { padding: 0; }
+calendar.mini-month > grid > label.day-number { padding: 3px; min-width: 22px; min-height: 22px; border-radius: 99px; }
+calendar.mini-month > grid > label.today:not(:selected) {
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+  box-shadow: none;
+}
+calendar.mini-month > grid > label.day-number:selected {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 22%, transparent);
+  color: var(--accent-color);
+}
+calendar.mini-month > grid > label.day-number:selected.today {
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+}
+
+.rail-heading { font-weight: 700; font-size: 0.9em; opacity: 0.75; margin: 4px 6px 0; }
+.cal-list { padding: 0; background: none; }
+.cal-list > row { padding: 4px 6px; min-height: 30px; border-radius: 8px; }
+checkbutton.cal-check check { border-width: 2px; border-radius: 4px; min-width: 14px; min-height: 14px; }
+
+/* ---------- header ---------- */
+.today-button {
+  border-radius: 99px;
+  padding: 4px 16px;
+  font-weight: 600;
+  background: none;
+  box-shadow: inset 0 0 0 1px alpha(currentColor, 0.25);
+}
+.today-button:hover { background-color: alpha(currentColor, 0.07); }
+.range-title { font-size: 1.32em; font-weight: 500; margin-left: 10px; }
+.range-title.narrow { font-size: 1.05em; font-weight: 700; margin-left: 2px; }
+.view-toggle { margin: 0 4px; }
+.bottom-switcher { padding: 6px; }
+
+/* ---------- views ---------- */
+.week-view, .month-view, .schedule { background-color: var(--view-bg-color); }
+.week-header { background-color: var(--view-bg-color); }
+
+/* ---------- schedule ---------- */
+.schedule-section { font-weight: 800; font-size: 0.82em; opacity: 0.6; margin: 22px 18px 8px; letter-spacing: 0.03em; }
+.schedule-day { padding: 10px 12px; border-bottom: 1px solid alpha(currentColor, 0.07); }
+.schedule-date { padding-top: 2px; }
+.schedule-daynum { font-size: 1.6em; font-weight: 500; min-width: 40px; min-height: 40px; border-radius: 99px; }
+.schedule-date.today .schedule-daynum { background-color: var(--accent-bg-color); color: var(--accent-fg-color); font-weight: 700; }
+.schedule-dayname { font-size: 0.72em; font-weight: 700; opacity: 0.6; }
+.schedule-date.today .schedule-dayname { color: var(--accent-color); opacity: 1; }
+.schedule-list { background: none; }
+.schedule-list > row { padding: 8px 10px; border-radius: 8px; }
+.schedule-time { font-feature-settings: "tnum"; opacity: 0.75; font-size: 0.92em; }
+.schedule-time.now { color: var(--accent-color); opacity: 1; font-weight: 700; }
+.schedule-title { font-weight: 600; }
+.task-list { margin: 0 18px; }
+.overdue-task .subtitle { color: var(--error-color); opacity: 1; }
+.reminder-card { margin: 0 18px 8px; padding: 12px 12px 12px 16px; }
+.reminder-icon { color: var(--accent-color); }
+.small-pill { padding: 4px 14px; min-height: 0; }
+
+.status-pill { border-radius: 999px; padding: 1px 8px; font-size: 0.78em; font-weight: 700; }
+.status-pill.overdue { color: var(--error-color); background-color: color-mix(in srgb, var(--error-bg-color) 16%, transparent); }
+.status-pill.soon { color: var(--warning-color); background-color: color-mix(in srgb, var(--warning-bg-color) 20%, transparent); }
+.status-pill.now { color: var(--success-color); background-color: color-mix(in srgb, var(--success-bg-color) 18%, transparent); }
+.status-text.soon { color: var(--warning-color); font-weight: 700; }
+.status-text.now { color: var(--success-color); font-weight: 700; }
+.status-text.overdue { color: var(--error-color); font-weight: 700; }
+
+/* ---------- event card ---------- */
+popover.event-card > contents { padding: 6px 6px 18px; border-radius: 16px; }
+.card-tools { margin-bottom: 0; }
+.card-body { margin: 0 18px 0 16px; }
+.card-title { font-size: 1.36em; font-weight: 600; line-height: 1.2; }
+.card-when { opacity: 0.85; }
+.card-icon { opacity: 0.6; min-width: 16px; margin-top: 2px; }
+.card-line { line-height: 1.35; }
+.card-notes { opacity: 0.92; }
+.card-reminder { padding: 8px 10px 8px 12px; border-radius: 10px; background-color: alpha(currentColor, 0.06); }
+.join-button { padding: 8px 20px; font-weight: 700; }
+.mini-btn { min-width: 22px; min-height: 22px; padding: 1px; }
+
+/* ---------- quick create ---------- */
+popover.quick-create > contents { padding: 18px; border-radius: 16px; }
+.qc-title { font-size: 1.2em; padding: 6px 4px; background: none; border-radius: 0;
+  box-shadow: inset 0 -2px alpha(currentColor, 0.15); }
+.qc-title:focus-within { box-shadow: inset 0 -2px var(--accent-bg-color); outline: none; }
+
+/* ---------- editor ---------- */
+.editor-page { margin: 18px 12px 24px; }
+.date-button > button { padding: 4px 10px; font-feature-settings: "tnum"; }
+.time-spin spinbutton { min-width: 0; }
+.time-spin spinbutton > text { min-width: 2.2em; }
+.notes-frame { border-radius: 12px; }
+.notes-view { background: none; }
+
+calendar.mini-month > grid > label.day-number:checked { font-weight: 800; }
+calendar.mini-month > grid > label.day-number:checked:not(.today):not(:selected) { background: none; box-shadow: none; }
+
+.mini-head { margin: 0 0 -8px 6px; }
+.mini-title { font-weight: 700; font-size: 0.95em; }
+.mini-nav { min-width: 28px; min-height: 28px; padding: 0; }
+.main-bar { margin-left: 2px; }
+.view-menu > button { border-radius: 99px; padding: 4px 12px; font-weight: 600;
+  box-shadow: inset 0 0 0 1px alpha(currentColor, 0.25); background: none; }
+
+.main-headerbar { min-height: 47px; padding: 0 6px; }
+.main-headerbar > button, .main-headerbar > menubutton, .main-headerbar > togglebutton { margin: 0; }
+.main-headerbar windowcontrols > button { margin: 0 2px; }

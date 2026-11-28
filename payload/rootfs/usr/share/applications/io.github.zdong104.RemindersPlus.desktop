@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+GenericName=Calendar
+Comment=Your Google and local calendars, with event reminders
+Keywords=calendar;event;reminder;agenda;schedule;meeting;
+Exec=/usr/local/bin/reminders-plus %U
+Icon=io.github.zdong104.RemindersPlus
+Terminal=false
+Categories=GNOME;GTK;Office;Calendar;
+MimeType=text/calendar;
+StartupNotify=true
+DBusActivatable=true
+X-GNOME-UsesNotifications=true
+Actions=new-event;
+
+[Desktop Action new-event]
+Name=New Event
+Exec=/usr/local/bin/reminders-plus --date today

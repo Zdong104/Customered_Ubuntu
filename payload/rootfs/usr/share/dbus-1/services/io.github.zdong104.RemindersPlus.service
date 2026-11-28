@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.zdong104.RemindersPlus
+Exec=/usr/local/bin/reminders-plus --gapplication-service

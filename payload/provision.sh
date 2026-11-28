@@ -538,6 +538,10 @@ step_files() {
     install -m 0644 "$list" "$M/files"
     quirks_keep_user
     keyd_conf
+    # rootfs ships launchers and hicolor icons (the Calendar app); dpkg's
+    # triggers only run for package files, so refresh the caches here
+    gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null || true
+    update-desktop-database -q /usr/share/applications 2>/dev/null || true
     # skel: config files are user-writable; nothing executable
     chmod -R u+rwX,go+rX,go-w /etc/skel/.config
     # Input method: fcitx5 for every new user
