@@ -281,6 +281,24 @@ function islandsMove(state, window, index) {
 /** Re-entries this long after a grab ended still count as part of the drag. */
 const DRAG_GRACE_MS = 1500;
 
+/**
+ * An arrival split off while the user looks at its place is followed when it
+ * has the focus (_arrive). An X11 window with the ICCCM "globally active"
+ * input model (WM_HINTS input=False + WM_TAKE_FOCUS: every Wine/Proton window,
+ * Java AWT) is not focused by Mutter itself: Mutter sends it WM_TAKE_FOCUS and
+ * focus_window changes only when the client answers with XSetInputFocus, a few
+ * ms after the sweep that split it off. 2026-11-17: Teams' meeting window
+ * (Wine) went to the fresh workspace, took the focus there 6 ms later, and the
+ * user was left on the main window's workspace. So an arrival that was not
+ * focused yet is still followed if, within this many ms and with the user
+ * still on the place it left, it takes the focus, or its app asks to activate
+ * it (Mutter turns an activation request for a window on another workspace
+ * into demands-attention; Wine sends one, and it is all there is when Wine
+ * drops the WM_TAKE_FOCUS during a pending WM_STATE change). One that does
+ * neither (shown without activation) stays where it went, as before.
+ */
+const LATE_FOCUS_MS = 1500;
+
 /** Stable key for a real workspace; index() asserts once it is removed. */
 const workspaceIds = new WeakMap();
 let nextWorkspaceId = 0;
@@ -318,6 +336,8 @@ export default class MaximizeOwnWorkspace extends Extension {
         this._busy = false;
         this._grab = null; // {window, op, since} from grab-op-begin; see _grabbing
         this._dragged = null; // {window, until}: the last grab's window; _keepDragged
+        this._lateFocus = null; // {windows, from, until}: split off unfocused; _onLateFocus
+        this._lateFocusId = 0;
         this._laterId = 0;
         this._settleId = 0;
         this._layoutChanging = false;
@@ -348,6 +368,10 @@ export default class MaximizeOwnWorkspace extends Extension {
             this._schedule();
         });
         this._connect(global.window_manager, 'map', () => this._schedule());
+        this._connect(global.display, 'notify::focus-window',
+            () => this._onLateFocus(global.display.focus_window, 'took the focus'));
+        this._connect(global.display, 'window-demands-attention',
+            (_d, window) => this._onLateFocus(window, 'asked to be activated'));
         this._connect(global.backend.get_monitor_manager(), 'monitors-changing',
             () => this._layoutChanged());
         this._connect(Main.layoutManager, 'monitors-changed', () => this._layoutChanged());
@@ -422,6 +446,11 @@ export default class MaximizeOwnWorkspace extends Extension {
             GLib.Source.remove(this._settleId);
             this._settleId = 0;
         }
+        if (this._lateFocusId) {
+            global.compositor.get_laters().remove(this._lateFocusId);
+            this._lateFocusId = 0;
+        }
+        this._lateFocus = null;
 
         for (const [object, id] of this._signals)
             object.disconnect(id);
@@ -1107,8 +1136,8 @@ export default class MaximizeOwnWorkspace extends Extension {
         const focus = global.display.focus_window;
         const focused = group.find(w => w === focus) ?? null;
         // Never switch/focus behind the lock screen (a locked settle's reconcile).
-        const follow = !!focused && !Main.overview.visible &&
-            !Main.sessionMode.isLocked && this._isActive(loc);
+        const looking = !Main.overview.visible && !Main.sessionMode.isLocked && this._isActive(loc);
+        const follow = !!focused && looking;
 
         let moved = null;
         if (loc.kind === 'real') {
@@ -1128,6 +1157,65 @@ export default class MaximizeOwnWorkspace extends Extension {
 
         if (moved && group.length === 1 && isMax(group[0]))
             group[0][ISOLATION] = {mates: residents, created: moved.created, ...extra};
+
+        // Not focused yet, maybe only not yet (globally active X11 input). Not
+        // for a reconcile's split: nobody just opened or moved those.
+        if (moved && looking && !follow && !extra.reconciled) {
+            this._lateFocus = {
+                windows: [...group],
+                from: loc,
+                until: GLib.get_monotonic_time() + LATE_FOCUS_MS * 1000,
+            };
+        }
+    }
+
+    /**
+     * A window split off unfocused moments ago (LATE_FOCUS_MS) took the focus
+     * or asked to be activated: if the user still looks at the place it left,
+     * follow it as _arrive would have. Done in a later, outside the signal.
+     */
+    _onLateFocus(window, why) {
+        const late = this._lateFocus;
+        if (!late)
+            return;
+        if (GLib.get_monotonic_time() > late.until) {
+            this._lateFocus = null;
+            return;
+        }
+        if (!window || !late.windows.includes(window) || this._lateFocusId)
+            return; // focus went elsewhere (e.g. to None first): keep waiting
+        this._lateFocus = null;
+        const time = global.get_current_time();
+        this._lateFocusId = global.compositor.get_laters().add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._lateFocusId = 0;
+            try {
+                this._followLate(window, late.from, time, why);
+            } catch (e) {
+                console.error(`maximize-own-workspace: ${e}\n${e.stack}`);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _followLate(window, from, time, why) {
+        if (window.unmanaging || window.minimized ||
+            Main.overview.visible || Main.sessionMode.isLocked || this._grab)
+            return;
+        if (from.kind === 'real' && !allWorkspaces().includes(from.ws))
+            return;
+        if (!this._isActive(from))
+            return; // the user moved on meanwhile
+        const ctx = this._context();
+        const d = this._describe(window, ctx);
+        if (!d.eligible || d.userMin || sameLoc(d.loc, from))
+            return;
+        log(`following "${window.get_title()}", which ${why} after it was split off`);
+        if (d.loc.kind === 'real') {
+            d.loc.ws.activate_with_focus(window, time);
+        } else if (d.loc.kind === 'virt' && typeof ctx.ext?._commitSwitch === 'function') {
+            ctx.ext._commitSwitch(d.loc.state, d.loc.idx, {announce: false});
+            window.focus(time);
+        }
     }
 
     /**
