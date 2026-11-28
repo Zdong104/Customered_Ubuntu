@@ -113,6 +113,9 @@ removed.
 
 A full-screen space holds only its window. A new window that opens on it, or a window you move
 onto it, goes to a fresh workspace right after it. This works on external monitors too.
+If you were looking at the place it left and the new window takes the focus, you follow it to its
+new workspace. This includes windows that take the focus a moment late, such as Windows apps
+running under Wine or Proton (for example a Teams meeting window) and Java apps.
 
 ### How to use
 

@@ -4,6 +4,32 @@ Installed machines pick up each release automatically (see
 [Automatic updates](../README.md#automatic-updates)). Run `preload-update --status` to see which
 version you have. GNOME Shell extensions take effect after you log out and back in.
 
+## v2026.11.28
+
+### New
+
+- **[Calendar](features/calendar.md)**: a Google Calendar-style app with Day, Week, Month and
+  Schedule views, drag to create, move and resize events, and pinch (or `Ctrl+scroll`) to zoom the
+  time axis. It uses the accounts from Settings → Online Accounts, so edits sync to Google. It also
+  replaces the stock reminder window: reminders are notifications with Join and Dismiss, a reminder
+  for an event that has already ended clears itself, and there is no snooze.
+- **[Clock menu opens Calendar](features/calendar.md#clock-menu-click-through)**: click an event in
+  the top-bar date menu to open and edit it, or double-click a day to open that day.
+- **[App Quit](features/app-quit.md)**: Quit in an app's right-click menu really ends the app
+  instead of leaving it running in the tray. For WeChat and Claude, closing the window still only
+  hides it, but the dock keeps its dot and a dock click brings it back.
+- **[Voice typing into terminals](features/pinyin-input.md#voice-typing-vocalinux)**: Vocalinux
+  dictation now pastes into Ptyxis and other native Wayland terminals.
+
+### Improved
+
+- **Maximize to Own Workspace**: when a window opens next to a full-screen app and takes the focus a
+  moment late, as Windows apps under Wine or Proton (for example a Teams meeting window) and Java
+  apps do, you now follow it to its workspace instead of being left behind.
+- The Shortcut Cheatsheet lists App Quit, the clock menu and a new **Calendar app** section. An
+  existing `~/.config/shortcut-cheatsheet/shortcuts.json` is kept as it is; delete it to get the new
+  defaults.
+
 ## v2026.11.13
 
 ### New

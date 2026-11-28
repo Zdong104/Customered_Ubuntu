@@ -124,6 +124,11 @@ For dictation, Vocalinux (local, offline speech-to-text) also types into any app
 Its default hotkey is push-to-talk on **Left Alt**: hold Left Alt while you speak and release it when
 you are done. You can change the hotkey in Vocalinux's own settings. The speech model downloads on first use.
 
+Dictation also pastes into terminals such as Ptyxis, which need `Ctrl+Shift+V` instead of `Ctrl+V`.
+Vocalinux cannot tell by itself which window has the focus on GNOME, so the small **Focus Info**
+extension tells it (the app name and process id of the focused window, on your own desktop session
+only).
+
 ## Settings
 
 Most settings are in **Fcitx 5 Configuration**: open it from the app grid or run

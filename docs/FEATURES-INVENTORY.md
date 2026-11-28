@@ -16,7 +16,8 @@ User guides with screenshots: [docs/features/](features/): [Quick Answers](featu
 [Emoji Picker](features/emoji-picker.md), [Shortcut Cheatsheet](features/shortcut-cheatsheet.md),
 [Pinyin input](features/pinyin-input.md), [Workspaces](features/workspaces.md),
 [Files](features/files.md), [Notifications](features/notifications.md),
-[Stability Guard](features/stability-guard.md), [ProCharts](features/procharts.md).
+[Stability Guard](features/stability-guard.md), [ProCharts](features/procharts.md),
+[Calendar](features/calendar.md), [App Quit](features/app-quit.md).
 
 Contents:
 
@@ -30,6 +31,30 @@ Contents:
 ---
 
 ## 1. GNOME Shell extensions (new)
+
+### App Quit
+
+**Quit** in an app icon's menu (dock, dash, app grid) really ends the app instead of leaving it in
+the tray: after the normal close, and only once its windows are gone, the app's own processes are
+stopped (never other apps, terminals, browser web apps or apps started from a terminal; a window
+still open after 10 s cancels it). WeChat and Claude get Mac-style behaviour: X hides the window but
+keeps the dock dot, a dock click shows it again, and their tray icons are hidden. Vocalinux and
+LocalSend are never force-stopped and stay out of the dock's running list.
+
+**How to use:** right-click an app icon and choose Quit. Lists in `~/.config/app-quit/`. Guide:
+[features/app-quit.md](features/app-quit.md).
+
+**Source:** `payload/extensions/app-quit@zihan.local/`
+
+### Calendar click-through
+
+The top-bar clock menu opens the Calendar app: click an event to open and edit it, click the events
+card to open the selected day, double-click a day in the month grid to open that day. If the menu's
+rows cannot be matched to events with certainty, the menu stays stock.
+
+**How to use:** open the date menu in the top bar. Guide: [features/calendar.md](features/calendar.md).
+
+**Source:** `payload/extensions/calendar-click@zihan.local/`
 
 ### Dock Pull Window
 
@@ -65,6 +90,18 @@ standard Noto Color Emoji font (no Apple emoji font is shipped).
 `schemas/org.gnome.shell.extensions.emoji-picker.gschema.xml`)
 
 Guide: [Emoji Picker](features/emoji-picker.md)
+
+### Focus Info
+
+Tells local tools which native Wayland window has the focus (GNOME has no command for this, unlike
+Hyprland's `hyprctl` or Sway's `swaymsg`): `io.github.zdong104.FocusInfo.Get()` on the session bus returns
+the focused window's app id and process id, or nothing for XWayland windows. Vocalinux uses it, via
+a `hyprctl` stand-in that only its own launchers see, to paste with `Ctrl+Shift+V` into native
+Wayland terminals such as Ptyxis.
+
+**How to use:** automatic.
+
+**Source:** `payload/extensions/focus-info@zihan.local/`, `payload/rootfs/usr/local/lib/preload/shims/hyprctl`
 
 ### IME Cursor Scale
 
@@ -176,6 +213,9 @@ re-maximized, when you drag a half by its title bar more than 40 px, resize an o
 **How to use:** maximize a window (double-click its title bar or `Super+Up`). For Split View, open the
 overview, drag a window onto the highlighted half of a full-screen thumbnail; drag the divider to
 resize both.
+
+A window split off from a full-screen space while you look at it is followed when it takes the
+focus, also when the focus arrives a moment late (Wine/Proton and Java windows).
 
 **Source:** `payload/extensions/maximize-own-workspace@zihan.local/` (Split View in `split.js`)
 
@@ -462,10 +502,31 @@ hotkey (default set in the shipped config: hold Left Alt, push-to-talk); the mod
 `payload/rootfs/etc/skel/.config/vocalinux/config.json`, `payload/rootfs/etc/xdg/autostart/vocalinux.desktop`,
 `payload/rootfs/etc/udev/rules.d/99-uinput.rules`, `payload/rootfs/etc/modules-load.d/uinput.conf`
 
+### Vocalinux dictation into terminals
+Native Wayland terminals (Ptyxis) paste with `Ctrl+Shift+V`, but Vocalinux could not tell that a
+terminal had the focus on GNOME and sent `Ctrl+V`, so nothing was pasted. Its launchers now put a
+private `hyprctl` stand-in first on its `PATH`, which answers from the Focus Info extension.
+**How to use:** automatic. **Source:** `payload/rootfs/usr/local/lib/preload/shims/hyprctl`,
+`payload/rootfs/usr/local/bin/vocalinux*`, `payload/extensions/focus-info@zihan.local/`
+
 ### Touchpad palm rejection with Vocalinux
 Vocalinux re-emits the internal keyboard through a virtual device, which stopped "disable touchpad
 while typing" from working. A libinput quirk marks that virtual keyboard as internal so palm taps are
 ignored again. **How to use:** automatic. **Source:** `payload/rootfs/etc/libinput/local-overrides.quirks`
+
+### Calendar app
+A Google Calendar-style calendar (Day, Week, Month and Schedule views; drag to create, move and
+resize; pinch or `Ctrl+scroll` to zoom the time axis) on GNOME's own calendar service, so it shows and
+edits the accounts from Settings → Online Accounts. It also replaces the stock "Events and Tasks
+Reminders" window: reminders are notifications with Join and Dismiss, a reminder whose event has
+ended clears itself, and there is no snooze. The stock reminder service is skipped while Calendar
+is installed (a systemd drop-in; the package's own autostart file is not edited). **How to use:**
+Calendar in the app grid, or the top-bar clock menu. Guide: [features/calendar.md](features/calendar.md).
+**Source:** `payload/rootfs/usr/local/share/reminders-plus/`, `payload/rootfs/usr/local/bin/reminders-plus`,
+`payload/rootfs/usr/share/applications/io.github.zdong104.RemindersPlus.desktop`,
+`payload/rootfs/etc/xdg/autostart/io.github.zdong104.RemindersPlus.desktop`, `payload/rootfs/usr/share/dbus-1/services/`,
+and the drop-in `90-preload-calendar.conf` for the generated evolution-alarm-notify autostart unit
+under `payload/rootfs/usr/lib/systemd/user/`
 
 ### LocalSend
 AirDrop-like file sharing on the local network, started hidden in the tray at login.

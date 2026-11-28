@@ -32,6 +32,9 @@ it is done.
   apps and WeChat.
 - **[Emoji picker](docs/features/emoji-picker.md)** on `Super+.` that works in every app, with
   English and Chinese search.
+- **[Calendar](docs/features/calendar.md)**: a Google Calendar-style app for your online and local
+  calendars, opened straight from the top-bar clock menu, with reminders that clear themselves once
+  the event is over.
 - **[Stability Guard](docs/features/stability-guard.md)**: a local black-box log of docking, lock,
   suspend and login events and the errors that follow them, with a one-command report.
 - **Signed, silent updates**: only releases signed with the maintainer's key are ever run, and your
@@ -128,7 +131,7 @@ getting one; without it, a flight number gives tracking links.
 | [**WeChat on the system input method**](docs/features/pinyin-input.md#wechat) | WeChat uses the same fcitx5 candidate bar as every other app instead of its own blinking popup, and still sends desktop notifications. | Start WeChat from the dock or app grid |
 | [**Emoji Picker**](docs/features/emoji-picker.md) | A searchable emoji grid that inserts into any app, including Chrome and Electron apps where GTK's chooser is not available. Search works with English and Chinese keywords; recently used emoji come first. | `Super+.` or `Ctrl+Super+Space`; `1`–`9` picks from the highlighted row |
 | **Mac-style line navigation** | `Ctrl+←` / `Ctrl+→` jump to the start or end of the line, and `Ctrl+Shift+←` / `Ctrl+Shift+→` select to it. `Ctrl+Home` / `Ctrl+End` are unchanged. | Works in every app (replaces the stock word jump) |
-| [**Vocalinux voice typing**](docs/features/pinyin-input.md#voice-typing-vocalinux) | Local, offline speech-to-text (whisper.cpp with Vulkan GPU acceleration and CPU fallback), started in the background after login. Chinese text is pasted reliably, and the touchpad's "disable while typing" keeps working. | Hold `Left Alt` while you speak |
+| [**Vocalinux voice typing**](docs/features/pinyin-input.md#voice-typing-vocalinux) | Local, offline speech-to-text (whisper.cpp with Vulkan GPU acceleration and CPU fallback), started in the background after login. Chinese text is pasted reliably, also into terminals such as Ptyxis, and the touchpad's "disable while typing" keeps working. | Hold `Left Alt` while you speak |
 
 <table>
   <tr>
@@ -276,6 +279,16 @@ release `Super` to close it. You can add your own entries.
 | Media / drivers | Common codecs (ubuntu-restricted-addons), Intel hardware video decoding |
 | Tools | tmux, 7zip, zstd, clipboard tools and more |
 
+**[Calendar](docs/features/calendar.md).** A Google Calendar-style app (Day, Week, Month and
+Schedule views; drag to create, move and resize; pinch to zoom the time axis) for the accounts in
+Settings → Online Accounts, so edits sync to Google. Click an event in the top-bar clock menu to open
+it there. It also replaces the stock reminder window: reminders are notifications with Join and
+Dismiss, and a reminder for an event that has ended clears itself.
+
+**[Quit means quit](docs/features/app-quit.md).** Quit in an app's right-click menu really ends the
+app instead of leaving it running in the tray. WeChat and Claude behave like on macOS: closing the
+window hides it, the dock keeps its dot, and a dock click brings it back.
+
 **Uninstall from the menu.** Right-click (or press and hold) an app in the app grid or the dock and
 choose **Uninstall**. It works for debs, snaps, Flatpaks and your own launchers, asks for your
 password through the standard system prompt, and refuses any removal that would take part of the
@@ -375,19 +388,13 @@ maintainer's **signing key**:
 In other words, even if the GitHub repository were tampered with, your machine would not run the
 change unless the private signing key had leaked. See `preload-update --status`.
 
-## What changed in v2026.11.13
+## What changed in v2026.11.28
 
-- **New:** [Quick Answers](docs/features/quick-answers.md),
-  [Emoji Picker](docs/features/emoji-picker.md),
-  [Shortcut Cheatsheet](docs/features/shortcut-cheatsheet.md),
-  [Stability Guard](docs/features/stability-guard.md), Dock Pull Window, 5-second notification
-  banners, tidy dock badges and web-app notifications, real paths when copying from Recent,
-  Uninstall in the app menu, Mac-style `Ctrl+←/→` line navigation, macOS-style pinyin themes, and
-  [ONLYOFFICE with ProCharts](docs/features/procharts.md).
-- **Fixed:** fcitx5 now starts at login on fresh installs; WeChat uses the system pinyin candidate
-  bar; PDF and LocalSend menu items work in Files' Recent view.
-- **No longer installed on new machines:** Blender, FreeCAD, Inkscape, PDF Arranger, iCloud for Linux
-  and cc-switch. Existing installs keep them; nothing is uninstalled.
+- **New:** a [Calendar](docs/features/calendar.md) app that also handles event reminders, a top-bar
+  clock menu that opens events in it, [App Quit](docs/features/app-quit.md) (Quit really ends the
+  app), and Vocalinux voice typing into terminals.
+- **Improved:** Maximize to Own Workspace follows windows that take the focus a moment late (Wine,
+  Proton and Java apps); new Shortcut Cheatsheet entries.
 
 Full details: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 

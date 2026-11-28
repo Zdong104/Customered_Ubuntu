@@ -18,11 +18,13 @@ The default sheet covers:
 - **When the system freezes**: killing the process using the most memory, switching to a text
   console and back, a safe emergency reboot, and taking shortcuts back from an app that grabbed them
 - **Added by this setup**: the [Emoji Picker](emoji-picker.md), per-monitor
-  [workspace](workspaces.md) switching, the cheatsheet itself, and
-  [Quick Answers](quick-answers.md) in the overview search
+  [workspace](workspaces.md) switching, the cheatsheet itself,
+  [Quick Answers](quick-answers.md) in the overview search, [App Quit](app-quit.md) and opening
+  events from the clock menu in [Calendar](calendar.md)
 - **Windows**, **Workspaces & apps**, and **System**: tiling, moving windows between monitors and
   workspaces, dock apps, screenshots, screen recording, notifications, display layout, and locking
   the screen
+- **Calendar app**: views, today, new event and zooming the time axis in [Calendar](calendar.md)
 
 Every entry is a shortcut that Ubuntu 26.04 or this setup actually provides.
 
