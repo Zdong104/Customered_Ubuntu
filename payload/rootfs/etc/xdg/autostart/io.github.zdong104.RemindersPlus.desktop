@@ -1,4 +1,6 @@
 [Desktop Entry]
+# No X-GNOME-Autostart-Phase: GNOME 50's gnome-session-service skips any entry
+# that sets one ("gnome-session no longer manages session services").
 Type=Application
 Name=Calendar
 Comment=Calendar and event reminders (replaces Evolution Alarm Notify)
@@ -7,5 +9,4 @@ Icon=io.github.zdong104.RemindersPlus
 Terminal=false
 NoDisplay=true
 X-GNOME-Autostart-enabled=true
-X-GNOME-Autostart-Phase=Applications
 X-GNOME-UsesNotifications=true

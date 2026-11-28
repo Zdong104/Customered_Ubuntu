@@ -519,12 +519,13 @@ A Google Calendar-style calendar (Day, Week, Month and Schedule views; drag to c
 resize; pinch or `Ctrl+scroll` to zoom the time axis) on GNOME's own calendar service, so it shows and
 edits the accounts from Settings → Online Accounts. It also replaces the stock "Events and Tasks
 Reminders" window: reminders are notifications with Join and Dismiss, a reminder whose event has
-ended clears itself, and there is no snooze. The stock reminder service is skipped while Calendar
-is installed (a systemd drop-in; the package's own autostart file is not edited). **How to use:**
+ended clears itself, and there is no snooze. The stock reminder service is not started (a same-name
+`Hidden=true` autostart entry in `/etc/xdg/xdg-ubuntu/autostart`; the package's own autostart file is not edited). **How to use:**
 Calendar in the app grid, or the top-bar clock menu. Guide: [features/calendar.md](features/calendar.md).
 **Source:** `payload/rootfs/usr/local/share/reminders-plus/`, `payload/rootfs/usr/local/bin/reminders-plus`,
 `payload/rootfs/usr/share/applications/io.github.zdong104.RemindersPlus.desktop`,
 `payload/rootfs/etc/xdg/autostart/io.github.zdong104.RemindersPlus.desktop`, `payload/rootfs/usr/share/dbus-1/services/`,
+`payload/rootfs/etc/xdg/xdg-ubuntu/autostart/org.gnome.Evolution-alarm-notify.desktop`,
 and the drop-in `90-preload-calendar.conf` for the generated evolution-alarm-notify autostart unit
 under `payload/rootfs/usr/lib/systemd/user/`
 

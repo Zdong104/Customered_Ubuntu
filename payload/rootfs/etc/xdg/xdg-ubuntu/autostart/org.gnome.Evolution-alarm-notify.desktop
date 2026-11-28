@@ -1,0 +1,13 @@
+[Desktop Entry]
+# preload: the Calendar app (/usr/local/bin/reminders-plus, autostarted with
+# --background) shows event reminders, so the stock evolution-alarm-notify
+# "Reminders" window is not started as well (it would notify twice). GNOME 50's
+# gnome-session-service starts autostart entries itself, so this same-name entry
+# in the Ubuntu session's first XDG config dir hides the package's
+# /etc/xdg/autostart/org.gnome.Evolution-alarm-notify.desktop, which is left
+# untouched.
+Type=Application
+Name=Events and Tasks Reminders
+Exec=/usr/libexec/evolution-data-server/evolution-alarm-notify
+NoDisplay=true
+Hidden=true
